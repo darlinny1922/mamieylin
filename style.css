@@ -1,0 +1,117 @@
+/* 1. CONFIGURACIÓN GLOBAL */
+body {
+    background-color: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px; /* Añadido para que no pegue a los bordes en móviles */
+    font-family: 'Arial', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.escenario {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* 2. INSTRUCCIÓN INICIAL */
+.instruccion {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #f1c40f;
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+/* 3. CONTENEDOR DE ÁRBOL Y REGALO */
+.tree-container {
+    position: relative;
+    display: inline-block;
+}
+
+.arbol {
+    font-size: 300px; /* Tamaño para PC */
+    line-height: 1;
+}
+
+.regalo {
+    font-size: 100px; /* Tamaño para PC */
+    cursor: pointer;
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.3s;
+    z-index: 10;
+}
+
+.regalo:hover {
+    transform: translateX(-50%) scale(1.2);
+}
+
+.hidden {
+    display: none;
+}
+
+/* 4. MENSAJE Y FOTO (SORPRESA) */
+.mensaje-navideno {
+    font-size: 4rem;
+    color: #fff;
+    text-shadow: 0 0 15px #674188;
+    margin-top: 20px;
+    animation: aparecer 1s ease;
+}
+
+.foto-jk {
+    width: 100%;
+    max-width: 450px; /* Límite en PC */
+    height: auto; /* Mantiene la proporción */
+    border-radius: 30px;
+    border: 8px solid #674188;
+    box-shadow: 0 0 50px rgba(182, 146, 194, 0.5);
+    margin: 20px 0;
+}
+
+.subtitulo {
+    font-size: 2rem;
+    color: #B692C2;
+}
+
+/* 5. ANIMACIÓN */
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* 6. RESPONSIVE (CELULARES) */
+@media (max-width: 600px) {
+    .instruccion {
+        font-size: 1.8rem; /* Texto más pequeño */
+    }
+
+    .arbol {
+        font-size: 180px; /* Árbol ajustado para que no se salga */
+    }
+
+    .regalo {
+        font-size: 70px; /* Regalo proporcional */
+        bottom: -10px;
+    }
+
+    .mensaje-navideno {
+        font-size: 2.2rem; /* Título de feliz navidad ajustado */
+    }
+
+    .foto-jk {
+        max-width: 100%; /* Ocupa el ancho disponible */
+        border-width: 5px; /* Borde más fino en móviles */
+    }
+
+    .subtitulo {
+        font-size: 1.3rem;
+    }
+}
